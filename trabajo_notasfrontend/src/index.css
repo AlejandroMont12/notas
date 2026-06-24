@@ -1,0 +1,91 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { background: #5a5a5a; font-family: Arial, sans-serif; min-height: 100vh; }
+
+.header {
+  background: #3d3d3d;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.app-title { font-size: 1.6rem; font-weight: bold; color: #fff; white-space: nowrap; }
+
+.form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; }
+
+.form input[type="text"] {
+  background: #f0f0f0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  padding: 8px 10px;
+  font-size: 0.875rem;
+  color: #222;
+  outline: none;
+}
+.form input[type="text"]:focus { border-color: #f9e04b; }
+.form input[type="text"].input-error { border-color: #ff4444; }
+
+.in-titulo { width: 160px; }
+.in-desc   { width: 220px; }
+
+.check-label {
+  display: flex; align-items: center; gap: 6px;
+  color: #ddd; font-size: 0.85rem; cursor: pointer; white-space: nowrap;
+}
+.check-label input { width: 16px; height: 16px; accent-color: #e84040; cursor: pointer; }
+
+.btn-agregar {
+  background: #222; color: #fff;
+  border: 2px solid #aaa; border-radius: 4px;
+  padding: 8px 20px; font-size: 0.78rem;
+  font-weight: bold; letter-spacing: 1px;
+  text-transform: uppercase; cursor: pointer;
+}
+.btn-agregar:hover { background: #444; border-color: #fff; }
+
+.error-msg { color: #ffaaaa; font-size: 0.8rem; width: 100%; }
+
+.board { padding: 24px 20px; }
+.empty { color: #bbb; font-size: 1.2rem; text-align: center; margin-top: 60px; }
+
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+.nota {
+  background: #f9e04b;
+  border-radius: 2px;
+  padding: 14px 14px 22px;
+  position: relative;
+  min-height: 160px;
+  box-shadow: 4px 6px 14px rgba(0,0,0,0.35), inset 0 -4px 0 #c9b000;
+}
+.nota.importante {
+  background: #e84040;
+  box-shadow: 4px 6px 14px rgba(0,0,0,0.35), inset 0 -4px 0 #a02020;
+}
+
+.nota-titulo { font-size: 1rem; font-weight: bold; color: #2a2a2a; margin-bottom: 8px; padding-right: 22px; }
+.nota.importante .nota-titulo { color: #fff; }
+
+.nota-desc { font-size: 0.9rem; color: #2a2a2a; line-height: 1.4; }
+.nota.importante .nota-desc { color: rgba(255,255,255,0.92); }
+
+.btn-eliminar {
+  position: absolute; top: 6px; right: 8px;
+  background: none; border: none;
+  font-size: 0.85rem; font-weight: bold;
+  cursor: pointer; color: #333; opacity: 0.5; padding: 2px 4px;
+}
+.nota.importante .btn-eliminar { color: #fff; }
+.btn-eliminar:hover { opacity: 1; }
+
+@media (max-width: 900px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; }
+  .header { flex-direction: column; align-items: flex-start; }
+  .in-titulo, .in-desc { width: 100%; }
+  .form { width: 100%; }
+  .btn-agregar { width: 100%; }
+}
